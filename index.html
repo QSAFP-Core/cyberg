@@ -129,7 +129,8 @@ sup.tm{font-size:.32em;vertical-align:.95em;letter-spacing:0;margin-left:.04em;f
 .end{display:grid;place-items:center;text-align:center;padding:0 24px;z-index:1}
 .end .h-top,.end .h-bot{font-size:clamp(38px,6vw,84px)}
 .end .tag{font-size:clamp(17px,2vw,26px)}
-.links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+.links{display:grid;gap:10px;width:min(320px,100%);margin:26px auto 0}
+.links .cta{text-align:center}
 .promise{margin:30px auto 0;max-width:520px;font-size:13px;line-height:1.55;color:var(--dim);
   border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 18px;background:rgba(4,8,15,.6)}
 .promise b{color:#fff}
@@ -137,7 +138,7 @@ sup.tm{font-size:.32em;vertical-align:.95em;letter-spacing:0;margin-left:.04em;f
   .hero-inner::before{content:"";position:absolute;inset:-30px -10px;z-index:-1;background:radial-gradient(ellipse at center,rgba(0,0,0,.75),rgba(0,0,0,0) 70%)}
   .hero::after{background:radial-gradient(ellipse at 50% 48%,rgba(0,0,0,.6) 0%,rgba(0,0,0,.72) 75%),linear-gradient(180deg,transparent 60%,rgba(4,8,15,.9))}}
 /* ---------- QUOTE SCREEN ---------- */
-.quote{display:grid;place-items:center;text-align:center;padding:0 28px;z-index:1}
+.quote{display:grid;place-items:center;align-content:center;gap:clamp(22px,4svh,40px);text-align:center;padding:0 28px;z-index:1}
 .quote[hidden]{display:none}
 .qt{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(34px,calc(var(--card-w) * .125),68px);line-height:1.08;letter-spacing:-.01em;max-width:min(15ch,var(--card-w));margin:0 auto;
   text-wrap:balance;text-shadow:0 4px 40px rgba(0,0,0,.7);opacity:0;transform:translateY(20px);transition:opacity 1s .4s,transform 1s .4s}
@@ -148,10 +149,14 @@ sup.tm{font-size:.32em;vertical-align:.95em;letter-spacing:0;margin-left:.04em;f
 .qhead .h-top,.qhead .h-bot{font-size:clamp(26px,calc(var(--card-w) * .085),48px)}
 .quote.in .qhead{opacity:1}
 .quote.in .qt{opacity:1;transform:none}.quote.in .qby{opacity:1}
-.qmore{position:absolute;left:50%;bottom:max(34px,env(safe-area-inset-bottom));transform:translateX(-50%);min-height:44px;padding:0 20px;border-radius:22px;
-  border:1px solid rgba(115,224,255,.5);background:rgba(4,8,15,.6);color:var(--cyan);font-family:Montserrat,sans-serif;font-weight:700;font-size:14px;cursor:pointer;
-  opacity:0;transition:opacity 1s 1s;white-space:nowrap}
-.quote.in .qmore{opacity:1}
+.qmenu{display:grid;gap:10px;width:min(320px,calc(var(--card-w) - 56px));opacity:0;transition:opacity 1s 1s}
+.quote.in .qmenu{opacity:1}
+.qmore,.qlink{min-height:48px;padding:0 20px;border-radius:24px;background:rgba(4,8,15,.6);font-family:Montserrat,sans-serif;font-size:14px;cursor:pointer}
+.qmore{border:1px solid rgba(115,224,255,.5);color:var(--cyan);font-weight:700;padding:0 12px}
+@media (max-width:400px){.qmore{font-size:13px}}
+.qlink{display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid rgba(255,255,255,.3);color:#fff;text-decoration:none;font-weight:800}
+.qlink small{font-weight:600;font-size:12px;color:var(--dim)}
+.qmore:focus-visible,.qlink:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
 /* ---------- PROMISE NOTES (between cards) ---------- */
 .pnote{display:grid;place-items:center;text-align:center;padding:0 28px}
@@ -267,7 +272,11 @@ body.g-E .kil{display:none}
 
 <section class="snap quote" id="quote" aria-label="Quote">
   <figure><div class="qhead"><span class="h-top">THE CYBERG<sup class="tm">™</sup></span><span class="h-bot">MOVEMENT</span></div><blockquote class="qt"></blockquote><figcaption class="qby"></figcaption></figure>
-  <button class="qmore" type="button" hidden></button>
+  <nav class="qmenu" aria-label="Start here">
+    <button class="qmore" type="button" hidden></button>
+    <a class="qlink" href="read.html">Learn to read <small>English</small></a>
+    <a class="qlink" href="leer.html" lang="es">Aprende a leer <small>español</small></a>
+  </nav>
 </section>
 
 <canvas id="field" aria-hidden="true"></canvas>
