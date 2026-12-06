@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leer: prototipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, dignified, adult — a patient tutor, never a children's game
+   IDEA: a printed literacy flash card that talks back
+   PICTURE: each letter hides inside a drawing the learner already knows
+   COLOUR and TYPE: warm white, deep ink-blue, one sunflower accent; Atkinson Hyperlegible
+   LAYOUT: one huge card per screen, giant tap targets, almost no text */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#12151c);--card:light-dark(#ffffff,#1c212b);--ink:light-dark(#1d2433,#eef0f5);--soft:light-dark(#5b6478,#a8b0c2);--blue:light-dark(#2b4c8c,#8fb0ef);--sun:#f2b134;--line:light-dark(#e4e1da,#2c3240);--ok:light-dark(#2f7d4a,#6fd197)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;gap:8px;padding:12px max(4vw,14px);border-bottom:1px solid var(--line)}
+.top h1{font-size:22px;margin:0;flex:1;letter-spacing:.01em}
+.ib{width:52px;height:52px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.ib svg{width:26px;height:26px}
+</style>
+<header class="top">
+  <h1>Leer</h1>
+  <button class="ib" id="bHome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></button>
+  <button class="ib" id="bSay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
+  <button class="ib" id="bVoice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7"/><path d="M18 8a3 3 0 0 1 0 5M20.5 5.5a6.5 6.5 0 0 1 0 10"/></svg></button>
+  <button class="ib" id="bInfo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
+</header>
+
+<style>
+main{max-width:760px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,14px) 48px}
+.start{display:grid;place-items:center;gap:22px;min-height:68vh;text-align:center}
+.play{width:min(56vw,240px);aspect-ratio:1;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;box-shadow:0 18px 40px -12px light-dark(#2b4c8c88,#0008)}
+.play svg{width:42%;height:42%}
+.play:active{transform:scale(.97)}
+.hint{color:var(--soft);font-size:18px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;display:grid;justify-items:center;gap:6px;position:relative;min-height:150px}
+.tile svg{width:100%;max-width:150px;height:auto}
+.tile b{font-size:34px;line-height:1}
+.tile .done{position:absolute;top:10px;right:12px;width:30px;height:30px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:18px}
+.tile.wide{grid-column:span 2;grid-template-columns:auto 1fr;align-items:center;justify-items:start;gap:16px;min-height:96px;padding:16px 20px}
+.tile.wide .big{font-size:30px;font-weight:700;letter-spacing:.06em;color:var(--blue)}
+.tile.wide small{color:var(--soft);font-size:16px}
+</style>
+<main id="view" aria-live="polite"></main>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(14px,3vw,28px);display:grid;gap:18px;justify-items:center}
+.pic{position:relative;width:min(78vw,360px);aspect-ratio:1}
+.pic svg{position:absolute;inset:0;width:100%;height:100%;transition:opacity .9s}
+.pic .glyph{position:absolute;inset:0;display:grid;place-items:center;font-size:min(62vw,290px);font-weight:700;line-height:1;color:var(--blue);opacity:0;transform:scale(.85);transition:opacity .9s,transform .9s}
+.pic.show svg{opacity:.18}.pic.show .glyph{opacity:1;transform:none}
+.word{font-size:24px;color:var(--soft);margin:0;min-height:1.5em}
+.row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.choice{width:96px;height:96px;border-radius:22px;background:var(--bg);border:2px solid var(--line);font-size:54px;font-weight:700}
+.choice.right{border-color:var(--ok);background:light-dark(#e6f4ea,#1d3a28)}
+.choice.wrong{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.go{min-height:60px;padding:0 28px;border-radius:30px;background:var(--sun);color:#1d2433;font-weight:700;font-size:20px;display:inline-flex;align-items:center;gap:10px}
+.go.alt{background:var(--bg);border:2px solid var(--line);color:var(--ink)}
+.syl{font-size:min(30vw,150px);font-weight:700;color:var(--blue);line-height:1;min-height:1em;letter-spacing:.04em}
+.key{min-width:86px;height:86px;padding:0 14px;border-radius:20px;background:var(--bg);border:2px solid var(--line);font-size:46px;font-weight:700}
+.key.on{border-color:var(--blue);background:light-dark(#e8eefb,#22304d)}
+.key.v{color:var(--blue)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.chip{min-width:96px;height:84px;padding:0 18px;border-radius:20px;border:2px solid var(--line);background:var(--bg);font-size:46px;font-weight:700;letter-spacing:.04em}
+.wlist{display:grid;gap:14px;width:100%}
+.wcard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;display:grid;gap:12px;justify-items:center}
+.wbar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.story{font-size:clamp(38px,9vw,60px);font-weight:700;line-height:1.35;text-align:center;margin:0}
+.story button{padding:0 .12em;border-radius:12px}
+.story button.lit{background:var(--sun);color:#1d2433}
+.star{color:var(--ok);font-weight:700;font-size:20px;min-height:1.5em;margin:0}
+.note{font-size:14px;color:var(--soft);text-align:center;margin:0}
+</style>
+
+<style>
+.dlg{position:fixed;inset:0;background:#0008;display:none;place-items:center;padding:16px;z-index:9}
+.dlg.open{display:grid}
+.box{background:var(--card);color:var(--ink);border-radius:22px;width:min(100%,580px);padding:24px;max-height:88vh;overflow:auto}
+.box h2{margin:0 0 10px;font-size:24px}
+.box p,.box li{font-size:16px;margin:0 0 10px}
+.box ul{padding-left:20px;margin:0 0 12px}
+.vl{display:grid;gap:8px;margin:0 0 16px}
+.vo{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 14px;border-radius:14px;border:2px solid var(--line);text-align:left}
+.vo.on{border-color:var(--blue);background:light-dark(#e8eefb,#22304d)}
+.vo small{color:var(--soft);margin-left:auto;white-space:nowrap}
+.seg{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+.seg button{min-height:48px;padding:0 18px;border-radius:24px;border:2px solid var(--line)}
+.seg button.on{border-color:var(--blue);background:light-dark(#e8eefb,#22304d)}
+.lbl{font-weight:700;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 14px}
+td{padding:6px 4px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{font-family:ui-monospace,monospace;font-size:12px;color:var(--soft);width:42%;overflow-wrap:anywhere}
+</style>
+<section class="dlg" id="dlgInfo" role="dialog" aria-modal="true"><div class="box" id="infoBox"></div></section>
+<section class="dlg" id="dlgVoice" role="dialog" aria-modal="true"><div class="box" id="voiceBox"></div></section>
+<section class="dlg" id="dlgScript" role="dialog" aria-modal="true"><div class="box" id="scriptBox"></div></section>
+
+<script>
+{
+const C=({
+lang:'es',title:'Leer: prototipo',h1:'Leer',key:'leer_proto',
+voiceRe:/^es/i,prefRe:/MX|US|419/,defLang:'es-MX',rate:.82,audioDir:'audio/es/',
+ui:{home:'Inicio',repeat:'Repetir',voice:'Voz',about:'Sobre este prototipo',start:'Empezar',tapStart:'Toca para empezar',
+ proto:'Prototipo · lección de muestra en español',build:'Juntar sonidos',buildBig:'MA · SO',words:'Palabras',wordsBig:'MAMÁ',story:'Mi primer cuento',storyBig:'Somos osos',
+ buildHint:'Toca una letra de arriba y luego una de abajo.',listen:'Escuchar',said:'Lo dije',well:'¡Muy bien!',readTogether:'Leer juntos',
+ tapWord:'Toca cualquier palabra para oírla.',storyDone:'¡Leíste tu primer cuento!',erase:'Borrar mi progreso',close:'Cerrar',
+ voiceTitle:'Elige una voz',recorded:'Voz humana grabada',on:'Usar si hay',off:'Nunca',
+ recNote:'Si hay grabaciones junto a esta página, suenan primero. Cada frase sin grabación usa la voz del teléfono.',
+ deviceVoice:'Voz del teléfono',voiceAuto:'Automática (la mejor)',noVoices:'Este teléfono todavía no muestra voces en español. Se usará la voz automática.',
+ speed:'Velocidad',slow:'Lenta',normal:'Normal',quick:'Rápida',test:'Probar',
+ script:'Guion de grabación',copy:'Copiar como CSV',copied:'Copiado',copyFail:'No se puede copiar aquí',
+ scriptNote:'Graba estas %N frases como archivos MP3 con estos nombres exactos y ponlos en la carpeta %D junto a esta página. La página usará cada grabación en lugar de la voz del teléfono.'},
+aboutHTML:`<h2>About this prototype</h2>
+<p>A voice-first first lesson in Spanish for adults who are learning to read, built in the Laubach and Freire tradition. Each letter hides inside a picture the learner already knows. Letters then join into syllables, syllables into words, and words into a short story.</p>
+<ul><li><b>Works now:</b> spoken guidance, four letter-pictures (S, M, O, A), a letter-finding game, a syllable builder, five words, a first story, a voice and speed picker, and support for recorded human voices.</li>
+<li><b>Comes next:</b> a private relay to Claude for stories about the learner's own life, reading-aware listening that hears each sound, and more letters.</li>
+<li><b>Privacy:</b> no accounts, nothing sent to a server. Progress stays in this browser. Some phones use an online voice for speech; the voice picker marks those.</li></ul>`,
+PIC:({
+S:`<svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="188" rx="66" ry="7" fill="#0002"/><path d="M146 50C120 24 62 26 62 62c0 38 78 34 78 74 0 40-60 46-88 22" stroke="#3f8f4a" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M146 50C120 24 62 26 62 62c0 38 78 34 78 74 0 40-60 46-88 22" stroke="#6fbf6e" stroke-width="6" fill="none" stroke-dasharray="3 16" stroke-linecap="round"/><circle cx="150" cy="48" r="19" fill="#3f8f4a"/><circle cx="155" cy="41" r="5.5" fill="#fff"/><circle cx="156.5" cy="41" r="2.6" fill="#1d2433"/><path d="M168 54l14 3m-14-3l11 10" stroke="#d6453a" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+M:`<svg viewBox="0 0 200 200" aria-hidden="true"><rect x="10" y="176" width="180" height="10" rx="5" fill="#6d9b54"/><polygon points="18,180 62,40 100,122 138,40 182,180" fill="#8a6a4f"/><polygon points="62,40 100,122 80,180 18,180" fill="#7a5c43"/><polygon points="62,40 49,82 62,72 75,84" fill="#fff"/><polygon points="138,40 125,84 138,72 151,82" fill="#fff"/><circle cx="170" cy="34" r="12" fill="#f2b134"/></svg>`,
+O:`<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M52 52l-12-16M76 40l-6-18M100 36V16M124 40l6-18M148 52l12-16" stroke="#1d2433" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="112" r="64" fill="#fff" stroke="#1d2433" stroke-width="16"/><circle cx="100" cy="112" r="30" fill="#3b6fb6"/><circle cx="100" cy="112" r="13" fill="#1d2433"/><circle cx="110" cy="102" r="6" fill="#fff"/></svg>`,
+A:`<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M58 34a46 46 0 0 0 0 34M142 34a46 46 0 0 1 0 34M72 40a26 26 0 0 0 0 22M128 40a26 26 0 0 1 0 22" stroke="#d6453a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M100 50L48 184M100 50l52 134" stroke="#5a6170" stroke-width="15" stroke-linecap="round"/><path d="M72 124h56" stroke="#5a6170" stroke-width="13" stroke-linecap="round"/><path d="M86 88l28 36M114 88l-28 36M64 160l72-36M136 160l-72-36" stroke="#9aa1ad" stroke-width="3"/><rect x="30" y="180" width="140" height="10" rx="5" fill="#5a6170"/><circle cx="100" cy="46" r="10" fill="#d6453a"/></svg>`,
+T:`<svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="186" rx="60" ry="7" fill="#0002"/><rect x="26" y="52" width="148" height="24" rx="6" fill="#a8743f"/><rect x="26" y="52" width="148" height="7" rx="3" fill="#c48f57"/><rect x="88" y="76" width="24" height="104" fill="#8d5f31"/><rect x="62" y="174" width="76" height="10" rx="5" fill="#8d5f31"/><path d="M128 30h22l-3 22h-16z" fill="#fff" stroke="#1d2433" stroke-width="3" stroke-linejoin="round"/><path d="M150 36c8 0 8 10 0 10" fill="none" stroke="#1d2433" stroke-width="3"/><path d="M134 24c0-6 4-6 4-12M142 24c0-6 4-6 4-12" stroke="#9aa1ad" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`
+}),
+greet:'Hola. Vamos a aprender a leer, juntos, paso a paso. Toca una imagen para empezar.',
+tapPic:'Toca una imagen.',
+testPhrase:'Hola. Esta es la voz que va a leer contigo.',
+L:[
+ {k:'S',w:'serpiente',n:'ese',like:'una serpiente',look:'la serpiente',intro:'Mira. Una serpiente. La serpiente hace: sss, sss.',name:'Esta forma es la letra ese. Suena sss.'},
+ {k:'M',w:'montaña',n:'eme',like:'una montaña',look:'la montaña',intro:'Mira. Una montaña. Con dos picos. Mmm.',name:'Esta forma es la letra eme. Suena mmm.'},
+ {k:'O',w:'ojo',n:'o',like:'un ojo',look:'el ojo',intro:'Mira. Un ojo. Redondo. O.',name:'Esta forma es la letra o. Suena o.'},
+ {k:'A',w:'antena',n:'a',like:'una antena',look:'la antena',intro:'Mira. Una antena. Alta, con su luz roja. A.',name:'Esta forma es la letra a. Suena a.'}],
+ask:l=>`Ahora, toca la letra ${l.n}. La que parece ${l.like}.`,
+good:l=>`¡Muy bien! Ya conoces la letra ${l.n}.`,
+almost:l=>`Casi. Busca ${l.look}.`,
+distract:['S','M','O','A','L','P','T'],
+SOUND:{S:'sss',M:'mmm'},
+cons:['M','S'],ends:['A','O'],
+sylIntro:'Vamos a juntar sonidos. Toca la eme, y luego la a. Eme y a: ma.',
+WORDS:[['MA','MÁ'],['O','SO'],['MA','SA'],['A','MO'],['SO','MOS']],
+wordSay:w=>w.toLowerCase()+'. Ahora tú. Dilo en voz alta.',
+wellSay:'¡Muy bien!',
+wordsIntro:'Ya puedes leer palabras. Toca cada parte, y luego la palabra entera.',
+STORY:'Mamá ama a Oso. Oso ama a mamá. Somos osos.',
+storyIntro:'Este es tu primer cuento. Usa solo las letras que ya conoces. Toca: leer juntos.',
+storyEnd:'¡Leíste tu primer cuento! Solo con cuatro letras.'
+});
+const U=C.ui,V=document.getElementById('view'),$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+[['bHome',U.home],['bSay',U.repeat],['bVoice',U.voice],['bInfo',U.about]].forEach(([i,t])=>{$(i).setAttribute('aria-label',t);$(i).title=t});
+
+let P={};
+try{P=JSON.parse(localStorage.getItem(C.key)||'{}')}catch(e){P={}}
+const save=()=>{try{localStorage.setItem(C.key,JSON.stringify(P))}catch(e){}};
+const mark=k=>{P[k]=1;save()};
+
+/* ---- speech: recorded clip first, device voice second ---- */
+const slug=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'x';
+let voices=[],voice=null,last='',run=0,cur=null;const miss=new Set();
+const loadVoices=()=>{try{voices=speechSynthesis.getVoices().filter(v=>C.voiceRe.test(v.lang))}catch(e){voices=[]}
+ voice=voices.find(v=>v.name===P._voice)||voices.find(v=>v.localService&&C.prefRe.test(v.lang))||voices.find(v=>v.localService)||voices.find(v=>C.prefRe.test(v.lang))||voices[0]||null};
+try{loadVoices();speechSynthesis.onvoiceschanged=()=>{loadVoices();if($('dlgVoice').classList.contains('open'))voicePanel()}}catch(e){}
+function stop(){try{speechSynthesis.cancel()}catch(e){}if(cur){try{cur.pause()}catch(e){}cur=null}}
+function tts(t,fin){try{const u=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:C.defLang;if(voice)u.voice=voice;u.rate=P._rate||C.rate;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u)}catch(e){fin()}}
+function say(t,keep){if(!keep)last=t;stop();return new Promise(r=>{let done=false;const fin=()=>{if(!done){done=true;r()}};
+ setTimeout(fin,t.length*150+4000);const f=slug(t);
+ if(P._clips!==false&&!miss.has(f)){const a=new Audio(C.audioDir+f+'.mp3');cur=a;a.onended=fin;
+  a.onerror=()=>{miss.add(f);if(cur===a){cur=null;tts(t,fin)}};const p=a.play();if(p)p.catch(()=>{})}
+ else tts(t,fin)})}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let ac=null;
+function chime(ok){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=ok?880:220;g.gain.setValueAtTime(.18,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.35);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.36)}catch(e){}}
+const sayPart=s=>say(C.SOUND[s]||s.toLowerCase());
+const done=k=>P[k]?'<span class="done">✓</span>':'';
+const clean=w=>w.replace(/[.,!?]/g,'');
+
+/* ---- screens ---- */
+function start(){run++;V.innerHTML=`<div class="start"><button class="play" id="go" aria-label="${esc(U.start)}"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></button><p class="hint">${esc(U.tapStart)}</p></div>`;
+ $('go').onclick=()=>{say(C.greet);home(true)}}
+
+function home(quiet){run++;
+ const tiles=C.L.map(l=>`<button class="tile" data-k="${l.k}" aria-label="${esc(l.w)}">${done(l.k)}${C.PIC[l.k]}<b>${l.k}</b></button>`).join('');
+ V.innerHTML=`<div class="grid">${tiles}
+ <button class="tile wide" data-k="syl"><span class="big">${esc(U.buildBig)}</span><small>${esc(U.build)}</small>${done('syl')}</button>
+ <button class="tile wide" data-k="words"><span class="big">${esc(U.wordsBig)}</span><small>${esc(U.words)}</small>${done('words')}</button>
+ <button class="tile wide" data-k="story"><span class="big">${esc(U.storyBig)}</span><small>${esc(U.story)}</small>${done('story')}</button></div>
+ <p class="note" style="margin-top:18px">${esc(U.proto)}</p>`;
+ V.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='syl')syl();else if(k==='words')words();else if(k==='story')story();else lesson(C.L.find(l=>l.k===k))});
+ if(!quiet)say(C.tapPic)}
+
+async function lesson(l){const me=++run;
+ V.innerHTML=`<div class="card"><div class="pic" id="pic">${C.PIC[l.k]}<div class="glyph">${l.k}</div></div><p class="word" id="wd">${esc(l.w)}</p><div class="row" id="ch"></div><p class="star" id="st"></p></div>`;
+ await say(l.intro);if(me!==run)return;await wait(500);if(me!==run)return;
+ $('pic').classList.add('show');$('wd').textContent='';
+ await say(l.name);if(me!==run)return;await wait(300);if(me!==run)return;
+ const others=C.distract.filter(x=>x!==l.k).sort(()=>Math.random()-.5).slice(0,2);
+ const opts=[l.k,...others].sort(()=>Math.random()-.5);
+ const ch=$('ch');ch.innerHTML=opts.map(o=>`<button class="choice" data-o="${o}">${o}</button>`).join('');
+ say(C.ask(l));
+ ch.querySelectorAll('.choice').forEach(b=>b.onclick=async()=>{
+  if(b.dataset.o===l.k){b.classList.add('right');chime(true);mark(l.k);$('st').textContent='✓ '+U.well;await say(C.good(l));if(me===run){await wait(700);if(me===run)home(true)}}
+  else{b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');chime(false);say(C.almost(l))}})}
+
+function syl(){run++;let c=null;
+ V.innerHTML=`<div class="card"><div class="syl" id="out" aria-live="polite">&nbsp;</div><div class="row">${C.cons.map(k=>`<button class="key" data-k="${k}">${k}</button>`).join('')}</div><div class="row">${C.ends.map(k=>`<button class="key v" data-e="${k}">${k}</button>`).join('')}</div><p class="note">${esc(U.buildHint)}</p></div>`;
+ const out=$('out'),seen=new Set(),keys=V.querySelectorAll('.key');
+ keys.forEach(b=>b.onclick=()=>{
+  if(b.dataset.k){c=b.dataset.k;keys.forEach(x=>x.classList.toggle('on',x===b));out.textContent=c;say(C.SOUND[c],1);return}
+  const e=b.dataset.e,s=(c||'')+e;out.textContent=s;say(s.toLowerCase());if(c){seen.add(s);if(seen.size>=4){mark('syl');chime(true)}}
+  c=null;keys.forEach(x=>x.classList.remove('on'))});
+ say(C.sylIntro)}
+
+function words(){run++;
+ V.innerHTML=`<div class="wlist">${C.WORDS.map((w,i)=>`<div class="wcard"><div class="chips">${w.map(s=>`<button class="chip" data-s="${s}">${s}</button>`).join('')}</div><div class="wbar"><button class="go" data-w="${i}">▶ ${esc(U.listen)}</button><button class="go alt" data-y="${i}">${esc(U.said)}</button></div><p class="star" id="ws${i}">${P['w'+i]?'✓':''}</p></div>`).join('')}</div>`;
+ V.querySelectorAll('.chip').forEach(b=>b.onclick=()=>sayPart(b.dataset.s));
+ V.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>say(C.wordSay(C.WORDS[+b.dataset.w].join(''))));
+ V.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{const i=+b.dataset.y;mark('w'+i);chime(true);$('ws'+i).textContent='✓ '+U.well;if(C.WORDS.every((_,j)=>P['w'+j]))mark('words');say(C.wellSay)});
+ say(C.wordsIntro)}
+
+function story(){++run;
+ const ws=C.STORY.split(' ');
+ V.innerHTML=`<div class="card"><p class="story">${ws.map(w=>`<button>${esc(w)}</button>`).join(' ')}</p><div class="row"><button class="go" id="all">▶ ${esc(U.readTogether)}</button></div><p class="note">${esc(U.tapWord)}</p><p class="star" id="st"></p></div>`;
+ const bs=[...V.querySelectorAll('.story button')];
+ bs.forEach(b=>b.onclick=()=>say(clean(b.textContent)));
+ $('all').onclick=async()=>{const my=++run;for(const b of bs){if(my!==run)return;bs.forEach(x=>x.classList.remove('lit'));b.classList.add('lit');await say(clean(b.textContent),1);await wait(250)}
+  bs.forEach(x=>x.classList.remove('lit'));if(my!==run)return;mark('story');chime(true);$('st').textContent='✓ '+U.storyDone;say(C.storyEnd)};
+ say(C.storyIntro)}
+
+/* ---- every phrase the page can speak: the recording script ---- */
+function phrases(){const a=[C.greet,C.tapPic,C.testPhrase];
+ C.L.forEach(l=>a.push(l.intro,l.name,C.ask(l),C.good(l),C.almost(l)));
+ C.cons.forEach(c=>a.push(C.SOUND[c]));C.ends.forEach(e=>{a.push(e.toLowerCase());C.cons.forEach(c=>a.push((c+e).toLowerCase()))});a.push(C.sylIntro);
+ C.WORDS.forEach(w=>{w.forEach(s=>a.push(C.SOUND[s]||s.toLowerCase()));a.push(C.wordSay(w.join('')))});a.push(C.wellSay,C.wordsIntro);
+ C.STORY.split(' ').forEach(w=>a.push(clean(w)));a.push(C.storyIntro,C.storyEnd);
+ const seen=new Set();return a.filter(t=>{const f=slug(t);if(seen.has(f))return false;seen.add(f);return true}).map(t=>[slug(t)+'.mp3',t])}
+
+/* ---- dialogs ---- */
+const openD=id=>$(id).classList.add('open'),closeD=id=>$(id).classList.remove('open');
+document.querySelectorAll('.dlg').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.classList.remove('open')}));
+addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.dlg.open').forEach(d=>d.classList.remove('open'))});
+
+function voicePanel(){
+ const opts=[['',U.voiceAuto,'']].concat(voices.map(v=>[v.name,v.name,v.lang+(v.localService?'':' · online')]));
+ $('voiceBox').innerHTML=`<h2>${esc(U.voiceTitle)}</h2>
+ <p class="lbl">${esc(U.recorded)}</p><div class="seg"><button data-c="1" class="${P._clips!==false?'on':''}">${esc(U.on)}</button><button data-c="0" class="${P._clips===false?'on':''}">${esc(U.off)}</button></div>
+ <p class="note" style="text-align:left;margin:-8px 0 16px">${esc(U.recNote)}</p>
+ <p class="lbl">${esc(U.deviceVoice)}</p><div class="vl">${opts.map(o=>`<button class="vo ${(P._voice||'')===o[0]?'on':''}" data-v="${esc(o[0])}">${esc(o[1])}<small>${esc(o[2])}</small></button>`).join('')||''}</div>
+ ${voices.length?'':`<p class="note" style="text-align:left">${esc(U.noVoices)}</p>`}
+ <p class="lbl">${esc(U.speed)}</p><div class="seg">${[[.7,U.slow],[C.rate,U.normal],[1,U.quick]].map(r=>`<button data-r="${r[0]}" class="${(P._rate||C.rate)==r[0]?'on':''}">${esc(r[1])}</button>`).join('')}</div>
+ <div class="row" style="justify-content:flex-start"><button class="go alt" id="vTest">▶ ${esc(U.test)}</button><button class="go" id="vClose">${esc(U.close)}</button></div>`;
+ $('voiceBox').querySelectorAll('.vo').forEach(b=>b.onclick=()=>{P._voice=b.dataset.v;save();loadVoices();voicePanel();say(C.testPhrase,1)});
+ $('voiceBox').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{P._rate=+b.dataset.r;save();voicePanel();say(C.testPhrase,1)});
+ $('voiceBox').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{P._clips=b.dataset.c==='1';save();voicePanel()});
+ $('vTest').onclick=()=>say(C.testPhrase,1);$('vClose').onclick=()=>closeD('dlgVoice')}
+
+function infoPanel(){$('infoBox').innerHTML=C.aboutHTML+`<div class="row" style="justify-content:flex-start"><button class="go alt" id="bScript">${esc(U.script)}</button><button class="go alt" id="bErase">${esc(U.erase)}</button><button class="go" id="bClose">${esc(U.close)}</button></div>`;
+ $('bClose').onclick=()=>closeD('dlgInfo');
+ $('bErase').onclick=()=>{const keep={_voice:P._voice,_rate:P._rate,_clips:P._clips};P=keep;save();closeD('dlgInfo');start()};
+ $('bScript').onclick=()=>{closeD('dlgInfo');scriptPanel();openD('dlgScript')}}
+
+function scriptPanel(){const rows=phrases();
+ $('scriptBox').innerHTML=`<h2>${esc(U.script)}</h2><p>${esc(U.scriptNote).replace('%N',rows.length).replace('%D',esc(C.audioDir))}</p>
+ <div class="row" style="justify-content:flex-start;margin-bottom:14px"><button class="go" id="sCopy">${esc(U.copy)}</button><button class="go alt" id="sClose">${esc(U.close)}</button></div>
+ <table><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>`;
+ $('sClose').onclick=()=>closeD('dlgScript');
+ $('sCopy').onclick=async()=>{const csv='file,phrase\n'+rows.map(r=>r[0]+',"'+r[1].replace(/"/g,'""')+'"').join('\n');
+  try{await navigator.clipboard.writeText(csv);$('sCopy').textContent='✓ '+U.copied}catch(e){$('sCopy').textContent=U.copyFail}}}
+
+$('bHome').onclick=()=>{stop();home()};
+$('bSay').onclick=()=>{if(last)say(last)};
+$('bVoice').onclick=()=>{loadVoices();voicePanel();openD('dlgVoice')};
+$('bInfo').onclick=()=>{infoPanel();openD('dlgInfo')};
+window.__phrases=phrases;
+start();
+}
+</script>
+</body>
+</html>
