@@ -197,7 +197,9 @@ function locked(i){run++;const L=LS[i];
 
 /* one "find the letter" round: resolves when the learner taps the right one */
 function find(box,target,pool,prompt,again){return new Promise(res=>{
- const opts=shuffle([target,...shuffle(pool.filter(x=>x!==target)).slice(0,2)]);
+ const others=[...new Set(pool)].filter(x=>x!==target);
+ for(const x of ['m','o','e','b','r','f','l'])if(others.length<2&&x!==target&&!others.includes(x))others.push(x);
+ const opts=shuffle([target,...shuffle(others).slice(0,2)]);
  box.innerHTML=`<div class="row">${opts.map(o=>`<button class="choice rd" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
  say(prompt);let first=true;
  box.querySelectorAll('.choice').forEach(b=>b.onclick=async()=>{
