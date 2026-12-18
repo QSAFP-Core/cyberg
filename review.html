@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review: Stage 1 letters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working proof sheet for the course author
+   IDEA: an illustrator's contact sheet with approve / redo stamps
+   PICTURE: every letter-picture at a size you can judge
+   COLOUR and TYPE: the course palette; Andika for learner text
+   LAYOUT: summary bar, then a grid of lesson cards */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#12151c);--card:light-dark(#fff,#1c212b);--ink:light-dark(#1d2433,#eef0f5);--soft:light-dark(#5b6478,#a8b0c2);--blue:light-dark(#2b4c8c,#8fb0ef);--sun:#f2b134;--line:light-dark(#e4e1da,#2c3240);--ok:light-dark(#2f7d4a,#6fd197);--bad:light-dark(#b3362c,#f08a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.rd{font-family:Andika,"Atkinson Hyperlegible",sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:14px max(4vw,14px);display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+h1{font-size:clamp(24px,3vw,32px);margin:0;flex:1 1 280px;line-height:1.1}
+.sum{display:flex;gap:14px;font-weight:700;flex-wrap:wrap}
+.sum .a{color:var(--ok)}.sum .r{color:var(--bad)}.sum .w{color:var(--soft)}
+.btn{min-height:46px;padding:0 18px;border-radius:23px;border:2px solid var(--line);background:var(--card);font-weight:700}
+.btn.main{background:var(--sun);border-color:var(--sun);color:#1d2433}
+.intro{max-width:1240px;margin:16px auto 0;padding:0 max(4vw,14px);color:var(--soft)}
+.grid{max-width:1240px;margin:16px auto 60px;padding:0 max(4vw,14px);display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.c{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;display:grid;gap:10px;align-content:start}
+.c.ap{border-color:var(--ok)}.c.re{border-color:var(--bad)}
+.hd{display:flex;align-items:center;gap:10px}
+.hd b{font-size:46px;line-height:1;color:var(--blue)}
+.hd span{font-weight:700;font-size:18px;flex:1}
+.fit{font-size:13px;font-weight:700;padding:3px 10px;border-radius:12px;background:var(--line);white-space:nowrap}
+.fit.loose{background:#f2b13433;color:light-dark(#8a5a00,#f2c96a)}
+.c img{width:100%;max-width:220px;justify-self:center;aspect-ratio:200/220}
+.k{font-size:13px;color:var(--soft);margin:0}
+.ws{font-size:22px;margin:0}
+.st{font-size:19px;margin:0;font-style:normal}
+.nt{font-size:14px;background:#f2b13422;border-radius:10px;padding:8px 10px;margin:0}
+.acts{display:flex;gap:8px}
+.acts button{flex:1;min-height:44px;border-radius:22px;border:2px solid var(--line);background:var(--bg);font-weight:700}
+.acts .on.y{background:var(--ok);border-color:var(--ok);color:#fff}
+.acts .on.n{background:var(--bad);border-color:var(--bad);color:#fff}
+textarea{width:100%;min-height:62px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:8px 10px;font-size:16px;resize:vertical}
+</style>
+<header>
+  <h1>Stage 1 review: 26 letters</h1>
+  <div class="sum" id="sum"></div>
+  <button class="btn" id="play">▶ Try the course</button>
+  <button class="btn main" id="copy">Copy my notes</button>
+</header>
+<p class="intro">Approve each drawing and lesson, or mark it for a redo with a short note. Choices are saved in this browser. When you're done, tap "Copy my notes" and paste them to Claude. Cards marked "loose" are the drawings most likely to need a second try.</p>
+<main class="grid" id="grid"><p>Loading…</p></main>
+<script>
+{
+const CDIR='lessons/en/',$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let R={};try{R=JSON.parse(localStorage.getItem('review_stage1')||'{}')}catch(e){R={}}
+const save=()=>{try{localStorage.setItem('review_stage1',JSON.stringify(R))}catch(e){}};
+let LS=[];
+function sum(){const a=LS.filter(l=>R[l.id]?.s==='y').length,r=LS.filter(l=>R[l.id]?.s==='n').length;
+ $('sum').innerHTML=`<span class="a">✓ ${a} approved</span><span class="r">✗ ${r} redo</span><span class="w">${LS.length-a-r} to check</span>`}
+function card(l){const r=R[l.id]||{};
+ return `<article class="c ${r.s==='y'?'ap':r.s==='n'?'re':''}" data-id="${esc(l.id)}">
+ <div class="hd"><b class="rd">${esc(l.letter)}</b><span>${esc(l.key)}</span><em class="fit ${esc(l.fit)}">${l.fit==='loose'?'loose fit':'strong fit'}</em></div>
+ <img src="${esc(CDIR+l.picture)}" alt="${esc(l.key)}">
+ <p class="k">Says: ${esc(l.say)}</p>
+ ${l.words.length?`<p class="ws rd">${l.words.map(esc).join(' · ')}</p>`:''}
+ ${l.story?`<p class="st rd">${esc(l.story)}</p>`:''}
+ ${l.note?`<p class="nt">${esc(l.note)}</p>`:''}
+ <div class="acts"><button class="y ${r.s==='y'?'on':''}">✓ Approve</button><button class="n ${r.s==='n'?'on':''}">✗ Redo</button></div>
+ <textarea placeholder="Note (optional): what should change?">${esc(r.t||'')}</textarea></article>`}
+function render(){$('grid').innerHTML=LS.map(card).join('');sum();
+ $('grid').querySelectorAll('.c').forEach(c=>{const id=c.dataset.id;
+  c.querySelector('.y').onclick=()=>{R[id]={...(R[id]||{}),s:'y'};save();render()};
+  c.querySelector('.n').onclick=()=>{R[id]={...(R[id]||{}),s:'n'};save();render();const t=$('grid').querySelector(`[data-id="${CSS.escape(id)}"] textarea`);if(t)t.focus()};
+  c.querySelector('textarea').oninput=e=>{R[id]={...(R[id]||{}),t:e.target.value};save()}})}
+$('copy').onclick=async()=>{const lines=LS.map(l=>{const r=R[l.id]||{};return `${l.letter} (${l.key}): ${r.s==='y'?'APPROVED':r.s==='n'?'REDO':'not checked'}${r.t?' – '+r.t:''}`});
+ try{await navigator.clipboard.writeText('Stage 1 review notes\n'+lines.join('\n'));$('copy').textContent='✓ Copied'}catch(e){$('copy').textContent='Copy blocked here'}};
+$('play').onclick=()=>{location.href='read.html'};
+(async()=>{try{const C=await(await fetch(CDIR+'course.json')).json();LS=await Promise.all(C.lessons.map(m=>fetch(CDIR+m.file).then(r=>r.json())));render()}
+ catch(e){$('grid').innerHTML='<p>The lesson files could not load.</p>'}})();
+}
+</script>
+</body>
+</html>

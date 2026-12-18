@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zero to Reading</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, plain-spoken, dignified — a pitch to educators, not a tech demo
+   IDEA: the literacy flash cards themselves, scaled up into a talk
+   PICTURE: the letter-pictures (snake S, mountain M, antenna A, table T) carry the deck
+   COLOUR and TYPE: warm white, deep ink-blue slides, one sunflower accent; Atkinson Hyperlegible
+   LAYOUT: one idea per slide, huge type, sideways scroll-snap deck with arrows */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#12151c);--card:light-dark(#fff,#1c212b);--ink:light-dark(#1d2433,#eef0f5);--soft:light-dark(#5b6478,#a8b0c2);--blue:light-dark(#2b4c8c,#8fb0ef);--deep:#1b2a4a;--sun:#f2b134;--line:light-dark(#e4e1da,#2c3240);--ok:light-dark(#2f7d4a,#6fd197)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+h1,h2{margin:0;line-height:1.05;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.6vw,52px)}
+p{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.deck{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(28px,5vw,72px) max(6vw,20px) 96px;display:grid;align-content:center;gap:clamp(18px,3vw,32px)}
+.s.dark{background:var(--deep);color:#eef0f5}.s.dark .soft{color:#b9c3da}
+.s.sun{background:var(--sun);color:#1d2433}
+.wrap{max-width:1180px;width:100%;margin:0 auto;display:grid;gap:clamp(18px,3vw,32px)}
+.soft{color:var(--soft)}
+.lead{font-size:clamp(19px,2vw,24px);max-width:60ch}
+.k{font-size:15px;font-weight:700;color:var(--blue)}.s.dark .k{color:var(--sun)}
+.pics svg{width:100%;height:auto;display:block}
+@media(min-width:761px) and (max-height:820px){.s{padding-top:22px;padding-bottom:78px;gap:14px}.wrap{gap:16px}h2{font-size:clamp(30px,3.6vw,42px)}.lead{font-size:19px}.lp figure span{max-width:110px}.tl div{padding:7px 0}.tl p{font-size:17px}.phone{width:240px}}
+</style>
+<main class="deck" id="deck">
+
+<style>
+.t1{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:center}
+.t1 h1{font-size:clamp(44px,6.4vw,84px)}
+.morph{position:relative;aspect-ratio:1;max-width:440px;width:100%;justify-self:center;background:var(--card);border:1px solid var(--line);border-radius:36px}
+.morph svg{position:absolute;inset:8%;width:84%;height:84%;animation:fade 6s ease-in-out infinite}
+.morph b{position:absolute;inset:0;display:grid;place-items:center;font-size:min(48vw,300px);line-height:1;color:var(--blue);animation:show 6s ease-in-out infinite}
+@keyframes fade{0%,35%{opacity:1}55%,90%{opacity:.14}100%{opacity:1}}
+@keyframes show{0%,35%{opacity:0;transform:scale(.85)}55%,90%{opacity:1;transform:none}100%{opacity:0}}
+.by{font-size:17px}
+@media(max-width:760px){.t1{grid-template-columns:1fr}.morph{max-width:280px;order:-1}}
+</style>
+<section class="s" aria-label="Title">
+ <div class="wrap t1">
+  <div style="display:grid;gap:22px">
+   <p class="k">Chicago Public Schools · Literacy proposal</p>
+   <h1>From zero to reading, with nothing but a phone</h1>
+   <p class="lead soft">A private, voice-first reading tutor that teaches one person at a time, at their pace, about their own life.</p>
+   <p class="by"><b>Max Bruce</b> · The Cyberg™ Movement · cyberging.org</p>
+  </div>
+  <div class="morph" aria-label="A snake that turns into the letter S"><span data-pic="S"></span><b>S</b></div>
+ </div>
+</section>
+
+<style>
+.big{font-size:clamp(34px,5vw,64px);font-weight:700;line-height:1.1;max-width:20ch;text-wrap:balance}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.three div{border-top:3px solid var(--sun);padding-top:14px}
+.three b{display:block;font-size:21px;margin-bottom:6px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.stats div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.stats strong{font-size:clamp(52px,6vw,84px);line-height:1;color:var(--sun);font-variant-numeric:tabular-nums}
+.stats span{font-size:18px}
+.src{font-size:13px;color:#b9c3da}
+@media(max-width:760px){.stats{grid-template-columns:1fr}}
+@media(max-width:760px){.three{grid-template-columns:1fr}}
+</style>
+<section class="s dark" aria-label="The problem">
+ <div class="wrap">
+  <p class="k">The hidden problem</p>
+  <p class="big">Adults who can't read become experts at hiding it.</p>
+  <div class="stats">
+   <div><strong>28%</strong><span>of U.S. adults read at the lowest levels, up from 19% in 2017</span></div>
+   <div><strong>1 in 4</strong><span>adults in Cook County are functionally illiterate</span></div>
+  </div>
+  <div class="three">
+   <div><b>Shame keeps them away</b><p class="soft">Classes mean admitting it in public, in front of neighbors and their own children.</p></div>
+   <div><b>Time keeps them away</b><p class="soft">Shift work, two jobs and childcare don't fit a fixed class schedule.</p></div>
+   <div><b>Children pay for it</b><p class="soft">School notices, forms and homework go unread at home, and the gap passes down.</p></div>
+  </div>
+  <p class="src">Sources: National Center for Education Statistics, PIAAC 2023 results (December 2024); NCES county estimates, reported by the Illinois Policy Institute.</p>
+ </div>
+</section>
+
+<style>
+.lp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.lp figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;display:grid;justify-items:center;gap:6px}
+.lp figure span{width:100%;max-width:160px}
+.lp figcaption{font-size:17px;text-align:center}
+.lp figcaption b{font-size:36px;display:block;line-height:1;color:var(--blue)}
+@media(max-width:760px){.lp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="s" aria-label="The method">
+ <div class="wrap">
+  <p class="k">The method: nothing new, everything proven</p>
+  <h2>Every letter hides inside a picture the learner already knows</h2>
+  <div class="lp">
+   <figure><span data-pic="S"></span><figcaption><b>S</b>snake: sss</figcaption></figure>
+   <figure><span data-pic="M"></span><figcaption><b>M</b>mountain: mmm</figcaption></figure>
+   <figure><span data-pic="A"></span><figcaption><b>A</b>antenna: a</figcaption></figure>
+   <figure><span data-pic="T"></span><figcaption><b>T</b>table: t</figcaption></figure>
+  </div>
+  <p class="lead soft">Laubach's picture charts, Freire's words-from-your-own-life and systematic phonics, delivered one-on-one by voice. Four letters in, the learner reads a whole story.</p>
+ </div>
+</section>
+
+<style>
+.tl{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.tl div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:18px;padding:12px 0;border-top:1px solid #ffffff22}
+.tl b{color:var(--sun);font-size:19px;white-space:nowrap}
+.tl p{font-size:18px}
+@media(max-width:600px){.tl div{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="s dark" aria-label="The learner's journey">
+ <div class="wrap">
+  <p class="k">The journey, in the learner's words</p>
+  <h2>Just me and my phone, one hour a day</h2>
+  <div class="tl">
+   <div><b>Day 1</b><p>One button, no sign-up. A snake becomes an S. Twenty minutes later I read my first word, by myself. Nobody laughed.</p></div>
+   <div><b>Week 1</b><p>Ten letters. It reviews before it teaches, and never moves on until I've got it.</p></div>
+   <div><b>Week 3</b><p>It asks about my life. My practice stories are about my daughter, my bus and my job.</p></div>
+   <div><b>Month 2</b><p>All the letters. I read a text from my daughter without help. I read it four times.</p></div>
+   <div><b>Months 3–6</b><p>The hard middle. It shows me how far I've come, and gives me real jobs: bus schedules, labels, school notices.</p></div>
+   <div><b>Months 6–12</b><p>I fill out a job application alone. I read the news on the bus.</p></div>
+   <div><b>Year 1–2</b><p>Competent. Reading stops being decoding. The tutor becomes my reading partner.</p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.phone{justify-self:center;width:min(100%,300px);aspect-ratio:9/17;background:#1d2433;border-radius:40px;padding:14px;box-shadow:0 30px 60px -24px #1d243380}
+.scr{height:100%;background:#fbfaf7;color:#1d2433;border-radius:28px;display:grid;align-content:center;justify-items:center;gap:14px;padding:18px;text-align:center}
+.scr .st{font-size:30px;font-weight:700;line-height:1.3}
+.scr .st i{font-style:normal;background:var(--sun);border-radius:8px;padding:0 4px}
+.scr small{color:#5b6478;font-size:13px}
+.pill{background:var(--sun);border-radius:30px;padding:10px 20px;font-weight:700;font-size:16px}
+@media(max-width:760px){.duo{grid-template-columns:1fr}.phone{width:220px}}
+</style>
+<section class="s" aria-label="My life is the textbook">
+ <div class="wrap duo">
+  <div style="display:grid;gap:20px">
+   <p class="k">Freire's insight, now at scale</p>
+   <h2>My life is the textbook</h2>
+   <p class="lead soft">The tutor asks who the learner loves and what fills their day, then writes every practice story about that life, using only the letters they already know.</p>
+   <p class="lead soft">The camera turns the world into lessons: a stop sign, a bus number, a cereal box.</p>
+  </div>
+  <div class="phone" aria-label="Phone showing a personal story"><div class="scr"><small>Story 14 · letters you know</small><p class="st">Maya and I<br>sat on the <i>bus</i>.<br>Maya had a <i>map</i>.</p><span class="pill">▶ Read together</span></div></div>
+ </div>
+</section>
+
+<style>
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid4 div{background:#1d243312;border-radius:22px;padding:20px}
+.grid4 b{display:block;font-size:22px;margin-bottom:4px}
+@media(max-width:700px){.grid4{grid-template-columns:1fr}}
+</style>
+<section class="s sun" aria-label="Why it works without supervision">
+ <div class="wrap">
+  <p class="k" style="color:#1d2433">Why it works with no one watching</p>
+  <h2>The teaching skill lives in the phone</h2>
+  <div class="grid4">
+   <div><b>It knows the sequence</b>Which sound comes next, when to review, and when to slow down.</div>
+   <div><b>It removes the shame</b>Private, no grades, a discreet icon, and a voice that never sighs.</div>
+   <div><b>It's about their life</b>Their people, their street, their work. That's why they come back.</div>
+   <div><b>It brings them back</b>A gentle daily nudge, and visible proof: "In September you knew 4 letters."</div>
+  </div>
+ </div>
+</section>
+
+<style>
+.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;display:grid;gap:6px}
+.box b{font-size:20px}
+.box.me{border:3px solid var(--blue)}
+.box ul{margin:4px 0 0;padding-left:18px;font-size:16px}
+.ar{font-size:30px;color:var(--blue);text-align:center}
+.box small{font-size:15px;color:var(--soft)}
+@media(max-width:820px){.flow{grid-template-columns:1fr}.ar{transform:rotate(90deg)}}
+</style>
+<section class="s" aria-label="Privacy and continuity">
+ <div class="wrap">
+  <p class="k">Privacy and continuity</p>
+  <h2>The phone keeps the notebook. The AI borrows a page and forgets it.</h2>
+  <div class="flow">
+   <div class="box me"><b>The learner's phone</b><small>Keeps everything, and only here</small><ul><li>Letters and words mastered</li><li>Names and places from their life</li><li>Where they stopped</li></ul></div>
+   <div class="ar" aria-hidden="true">→</div>
+   <div class="box"><b>A lesson-sized summary</b><small>Only what this story needs</small><ul><li>"Knows S, M, A, T, sh"</li><li>"Likes: Maya, the bus"</li></ul></div>
+   <div class="ar" aria-hidden="true">→</div>
+   <div class="box"><b>The AI tutor</b><small>Writes the story, keeps nothing</small><ul><li>No account, no profile</li><li>No retention, no training</li></ul></div>
+  </div>
+  <p class="lead soft">No accounts, no sign-ups, no tracking. A one-tap "erase everything," an optional private backup code for a new phone, and a PIN for shared family phones.</p>
+ </div>
+</section>
+
+<style>
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.nums div{border-top:3px solid var(--sun);padding-top:14px}
+.nums b{display:block;font-size:clamp(40px,5vw,64px);line-height:1;color:#fff}
+.nums span{color:#b9c3da}
+@media(max-width:760px){.nums{grid-template-columns:1fr}}
+</style>
+<section class="s dark" aria-label="What it takes">
+ <div class="wrap">
+  <p class="k">What it takes</p>
+  <h2>One page per language. The lessons are just content.</h2>
+  <div class="nums">
+   <div><b>110–130</b><span>structured English lessons, from first letter to long words, plus about 150–200 sight words</span></div>
+   <div><b>50–70</b><span>Spanish lessons. Regular spelling makes it roughly twice as fast</span></div>
+   <div><b>~45</b><span>short phrases for a community volunteer to record per sample lesson, so learners hear a local human voice</span></div>
+  </div>
+  <p class="lead soft">Working prototypes in English and Spanish exist today: voice guidance, letter-pictures, word building, a first story, and a voice picker. Next: reading-aware listening and the private story relay.</p>
+ </div>
+</section>
+
+<style>
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.mode{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px;display:grid;gap:10px;align-content:start}
+.mode b{font-size:26px}
+.mode .tag{font-size:15px;font-weight:700;color:var(--blue)}
+.mode ul{margin:0;padding-left:20px}
+@media(max-width:760px){.modes{grid-template-columns:1fr}}
+</style>
+<section class="s" aria-label="Two modes for CPS">
+ <div class="wrap">
+  <p class="k">For Chicago Public Schools</p>
+  <h2>One engine, two modes</h2>
+  <div class="modes">
+   <div class="mode"><span class="tag">Classroom mode</span><b>Students</b><ul><li>Used with teacher oversight and the safeguards required for minors</li><li>Extra one-on-one practice for students who are behind</li><li>Teachers see progress; families stay informed</li></ul></div>
+   <div class="mode"><span class="tag">Family mode</span><b>Parents and caregivers</b><ul><li>Fully private, on their own phone, on their own time</li><li>Practice built from real school notices and homework</li><li>A parent who reads lifts the whole household</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.url{font-size:clamp(26px,3.4vw,42px);font-weight:700;color:var(--sun);overflow-wrap:anywhere}
+.steps{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.steps li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;align-items:baseline;font-size:19px}
+.steps li b{font-size:24px;color:var(--sun)}
+@media(max-width:760px){.demo{grid-template-columns:1fr}}
+</style>
+<section class="s dark" aria-label="Live demo">
+ <div class="wrap demo">
+  <div style="display:grid;gap:18px">
+   <p class="k">Live demo</p>
+   <h2>Try the first lesson now</h2>
+   <p class="url">cyberging.org/read.html</p>
+   <p class="soft">Spanish edition: cyberging.org/leer.html</p>
+  </div>
+  <ol class="steps">
+   <li><b>1</b>Tap the big button. Listen.</li>
+   <li><b>2</b>Watch the snake become an S.</li>
+   <li><b>3</b>Find the S, then the M, A and T.</li>
+   <li><b>4</b>Build words: S + AT = SAT.</li>
+   <li><b>5</b>Read your first story.</li>
+  </ol>
+ </div>
+</section>
+
+<style>
+.ask{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ask div{background:#1d243312;border-radius:22px;padding:20px}
+.ask b{display:block;font-size:22px;margin-bottom:4px}
+.close{font-size:clamp(30px,4vw,48px);font-weight:700;line-height:1.15;text-wrap:balance}
+@media(max-width:760px){.ask{grid-template-columns:1fr}}
+</style>
+<section class="s sun" aria-label="Next steps">
+ <div class="wrap">
+  <p class="k" style="color:#1d2433">Next steps together</p>
+  <h2>A small pilot, measured honestly</h2>
+  <div class="ask">
+   <div><b>Pilot</b>A group of CPS families in family mode, and one classroom in classroom mode.</div>
+   <div><b>Voices</b>Community volunteers record the lessons in English and Spanish.</div>
+   <div><b>Measure</b>Letters, words and real-life reading tasks, tracked over one semester.</div>
+  </div>
+  <p class="close">Every reader in this room started with one letter.</p>
+  <p>Max Bruce · cyberging.org</p>
+ </div>
+</section>
+
+</main>
+
+<style>
+.nav{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:6px;box-shadow:0 10px 30px -12px #0005;z-index:5}
+.nav button{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:20px}
+.nav button:hover{background:var(--bg)}
+.nav span{font-size:15px;min-width:4.5em;text-align:center;color:var(--soft);font-variant-numeric:tabular-nums}
+</style>
+<nav class="nav" aria-label="Slides">
+ <button id="prev" aria-label="Previous slide">←</button>
+ <span id="count">1 / 11</span>
+ <button id="next" aria-label="Next slide">→</button>
+ <button id="full" aria-label="Full screen">⤢</button>
+</nav>
+
+<script>
+{
+const PIC={
+S:`<svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="188" rx="66" ry="7" fill="#0002"/><path d="M146 50C120 24 62 26 62 62c0 38 78 34 78 74 0 40-60 46-88 22" stroke="#3f8f4a" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M146 50C120 24 62 26 62 62c0 38 78 34 78 74 0 40-60 46-88 22" stroke="#6fbf6e" stroke-width="6" fill="none" stroke-dasharray="3 16" stroke-linecap="round"/><circle cx="150" cy="48" r="19" fill="#3f8f4a"/><circle cx="155" cy="41" r="5.5" fill="#fff"/><circle cx="156.5" cy="41" r="2.6" fill="#1d2433"/><path d="M168 54l14 3m-14-3l11 10" stroke="#d6453a" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+M:`<svg viewBox="0 0 200 200" aria-hidden="true"><rect x="10" y="176" width="180" height="10" rx="5" fill="#6d9b54"/><polygon points="18,180 62,40 100,122 138,40 182,180" fill="#8a6a4f"/><polygon points="62,40 100,122 80,180 18,180" fill="#7a5c43"/><polygon points="62,40 49,82 62,72 75,84" fill="#fff"/><polygon points="138,40 125,84 138,72 151,82" fill="#fff"/><circle cx="170" cy="34" r="12" fill="#f2b134"/></svg>`,
+A:`<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M58 34a46 46 0 0 0 0 34M142 34a46 46 0 0 1 0 34M72 40a26 26 0 0 0 0 22M128 40a26 26 0 0 1 0 22" stroke="#d6453a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M100 50L48 184M100 50l52 134" stroke="#5a6170" stroke-width="15" stroke-linecap="round"/><path d="M72 124h56" stroke="#5a6170" stroke-width="13" stroke-linecap="round"/><path d="M86 88l28 36M114 88l-28 36M64 160l72-36M136 160l-72-36" stroke="#9aa1ad" stroke-width="3"/><rect x="30" y="180" width="140" height="10" rx="5" fill="#5a6170"/><circle cx="100" cy="46" r="10" fill="#d6453a"/></svg>`,
+T:`<svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="186" rx="60" ry="7" fill="#0002"/><rect x="26" y="52" width="148" height="24" rx="6" fill="#a8743f"/><rect x="26" y="52" width="148" height="7" rx="3" fill="#c48f57"/><rect x="88" y="76" width="24" height="104" fill="#8d5f31"/><rect x="62" y="174" width="76" height="10" rx="5" fill="#8d5f31"/><path d="M128 30h22l-3 22h-16z" fill="#fff" stroke="#1d2433" stroke-width="3" stroke-linejoin="round"/><path d="M150 36c8 0 8 10 0 10" fill="none" stroke="#1d2433" stroke-width="3"/><path d="M134 24c0-6 4-6 4-12M142 24c0-6 4-6 4-12" stroke="#9aa1ad" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`};
+document.querySelectorAll('[data-pic]').forEach(e=>{e.outerHTML=PIC[e.dataset.pic]});
+const deck=document.getElementById('deck'),slides=[...deck.querySelectorAll('.s')],count=document.getElementById('count');
+let i=0;
+const go=n=>{i=Math.max(0,Math.min(slides.length-1,n));slides[i].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'})};
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){i=slides.indexOf(e.target);count.textContent=(i+1)+' / '+slides.length}})},{root:deck,threshold:.6});
+slides.forEach(s=>io.observe(s));
+document.getElementById('prev').onclick=()=>go(i-1);
+document.getElementById('next').onclick=()=>go(i+1);
+document.getElementById('full').onclick=()=>{try{const r=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(e){}};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(i+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(i-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1)});
+count.textContent='1 / '+slides.length;
+}
+</script>
+</body>
+</html>
