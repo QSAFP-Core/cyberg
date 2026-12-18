@@ -1,0 +1,20 @@
+{
+  "id": "014-u",
+  "letter": "u",
+  "name": "U",
+  "key": "umbrella",
+  "picture": "../pictures/letter-u-umbrella.svg",
+  "intro": "Look. An umbrella, upside down, catching rain. Umbrella starts with u.",
+  "say": "u, as in up",
+  "words": [
+    "up",
+    "cup",
+    "sun",
+    "mud",
+    "nut",
+    "dug"
+  ],
+  "story": "a dog dug in mud. mom gets a cup. it is up on top.",
+  "fit": "strong",
+  "note": ""
+}

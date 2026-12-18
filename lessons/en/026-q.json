@@ -1,0 +1,19 @@
+{
+  "id": "026-q",
+  "letter": "q",
+  "name": "Q",
+  "key": "queen",
+  "picture": "../pictures/letter-q-queen.svg",
+  "intro": "Look. A queen's mirror, with her crown. Queen starts with q. The letters q and u go together, and say kw.",
+  "say": "kw, as in queen",
+  "words": [
+    "quit",
+    "quiz",
+    "quack",
+    "quilt",
+    "quick"
+  ],
+  "story": "a duck can quack. quack, quack! a quick quiz.",
+  "fit": "loose",
+  "note": ""
+}

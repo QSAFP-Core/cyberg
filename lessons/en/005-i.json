@@ -1,0 +1,19 @@
+{
+  "id": "005-i",
+  "letter": "i",
+  "name": "I",
+  "key": "insect",
+  "picture": "../pictures/letter-i-insect.svg",
+  "intro": "Look. An insect. A stick insect. Insect starts with i.",
+  "say": "i, as in insect",
+  "words": [
+    "it",
+    "sit",
+    "tip",
+    "pit",
+    "sip"
+  ],
+  "story": "",
+  "fit": "strong",
+  "note": ""
+}

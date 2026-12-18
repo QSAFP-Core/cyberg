@@ -1,0 +1,16 @@
+{
+  "id": "003-t",
+  "letter": "t",
+  "name": "T",
+  "key": "tap",
+  "picture": "../pictures/letter-t-tap.svg",
+  "intro": "Look. A tap, with water dripping. Tap starts with t.",
+  "say": "t, as in tap",
+  "words": [
+    "at",
+    "sat"
+  ],
+  "story": "",
+  "fit": "strong",
+  "note": ""
+}

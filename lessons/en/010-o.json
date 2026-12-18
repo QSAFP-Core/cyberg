@@ -1,0 +1,21 @@
+{
+  "id": "010-o",
+  "letter": "o",
+  "name": "O",
+  "key": "orange",
+  "picture": "../pictures/letter-o-orange.svg",
+  "intro": "Look. An orange. Round, like the letter o.",
+  "say": "o, as in on",
+  "words": [
+    "on",
+    "not",
+    "pot",
+    "dog",
+    "top",
+    "mop",
+    "got"
+  ],
+  "story": "a dog sat on a mat. a pig got on a pot.",
+  "fit": "strong",
+  "note": "In American English, \"orange\" does not start with the short o sound; the lesson teaches o as in \"on\". Consider an octopus or olive picture."
+}

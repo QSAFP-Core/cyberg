@@ -1,0 +1,20 @@
+{
+  "id": "018-f",
+  "letter": "f",
+  "name": "F",
+  "key": "flower",
+  "picture": "../pictures/letter-f-flower.svg",
+  "intro": "Look. A flower, with its head bending over. Flower starts with f.",
+  "say": "fff",
+  "words": [
+    "fun",
+    "fan",
+    "fit",
+    "fog",
+    "if",
+    "off"
+  ],
+  "story": "a fan is on. it is hot. it is fun on a bus.",
+  "fit": "strong",
+  "note": ""
+}

@@ -1,0 +1,20 @@
+{
+  "id": "017-b",
+  "letter": "b",
+  "name": "B",
+  "key": "bat",
+  "picture": "../pictures/letter-b-bat.svg",
+  "intro": "Look. A bat and a ball. Bat starts with b.",
+  "say": "b, as in bat",
+  "words": [
+    "bus",
+    "bed",
+    "big",
+    "bag",
+    "bun",
+    "but"
+  ],
+  "story": "a big red bus. mom and dad get on it. a bag is on a bed.",
+  "fit": "strong",
+  "note": ""
+}

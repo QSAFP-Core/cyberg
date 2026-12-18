@@ -1,0 +1,20 @@
+{
+  "id": "016-h",
+  "letter": "h",
+  "name": "H",
+  "key": "high chair",
+  "picture": "../pictures/letter-h-highchair.svg",
+  "intro": "Look. A high chair, for a baby. High starts with h.",
+  "say": "h, as in hat",
+  "words": [
+    "hat",
+    "hen",
+    "hot",
+    "hug",
+    "him",
+    "his"
+  ],
+  "story": "his hat is red. mom hugs him. it is hot.",
+  "fit": "strong",
+  "note": ""
+}

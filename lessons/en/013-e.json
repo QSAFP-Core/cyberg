@@ -1,0 +1,21 @@
+{
+  "id": "013-e",
+  "letter": "e",
+  "name": "E",
+  "key": "egg",
+  "picture": "../pictures/letter-e-egg.svg",
+  "intro": "Look. An egg. Egg starts with e.",
+  "say": "e, as in egg",
+  "words": [
+    "egg",
+    "pet",
+    "ten",
+    "net",
+    "get",
+    "pen",
+    "den"
+  ],
+  "story": "ten eggs in a pan. dad gets a pet dog.",
+  "fit": "strong",
+  "note": ""
+}

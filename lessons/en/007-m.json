@@ -1,0 +1,19 @@
+{
+  "id": "007-m",
+  "letter": "m",
+  "name": "M",
+  "key": "mountains",
+  "picture": "../pictures/letter-m-mountains.svg",
+  "intro": "Look. Mountains, round and green. Mountains starts with m.",
+  "say": "mmm",
+  "words": [
+    "am",
+    "man",
+    "map",
+    "mat",
+    "mint"
+  ],
+  "story": "a man sat in a pit. it is a map.",
+  "fit": "strong",
+  "note": ""
+}

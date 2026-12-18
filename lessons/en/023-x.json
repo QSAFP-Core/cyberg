@@ -1,0 +1,20 @@
+{
+  "id": "023-x",
+  "letter": "x",
+  "name": "X",
+  "key": "box",
+  "picture": "../pictures/letter-x-box.svg",
+  "intro": "Look. A box, taped with an x. Box ends with x. The letter x says ks.",
+  "say": "ks, as in box",
+  "words": [
+    "box",
+    "fox",
+    "six",
+    "wax",
+    "fix",
+    "mix"
+  ],
+  "story": "a fox in a box. six red pens in a box.",
+  "fit": "strong",
+  "note": ""
+}

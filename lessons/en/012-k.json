@@ -1,0 +1,19 @@
+{
+  "id": "012-k",
+  "letter": "k",
+  "name": "K",
+  "key": "kite",
+  "picture": "../pictures/letter-k-kite.svg",
+  "intro": "Look. A kite, tied to a pole. Kite starts with k.",
+  "say": "k, as in kite",
+  "words": [
+    "kid",
+    "kit",
+    "skip",
+    "skin",
+    "kick"
+  ],
+  "story": "a kid can skip. a cat and a kid sat on a mat.",
+  "fit": "loose",
+  "note": ""
+}

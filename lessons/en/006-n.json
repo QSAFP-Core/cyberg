@@ -1,0 +1,21 @@
+{
+  "id": "006-n",
+  "letter": "n",
+  "name": "N",
+  "key": "net",
+  "picture": "../pictures/letter-n-net.svg",
+  "intro": "Look. A net. Net starts with n.",
+  "say": "nnn",
+  "words": [
+    "an",
+    "in",
+    "pan",
+    "nap",
+    "tin",
+    "pin",
+    "snap"
+  ],
+  "story": "a pin in a tin. a pan, a pin, a tin.",
+  "fit": "strong",
+  "note": ""
+}

@@ -1,0 +1,20 @@
+{
+  "id": "022-w",
+  "letter": "w",
+  "name": "W",
+  "key": "wings",
+  "picture": "../pictures/letter-w-wings.svg",
+  "intro": "Look. A bird, with its wings up. Wings starts with w.",
+  "say": "w, as in wet",
+  "words": [
+    "wet",
+    "web",
+    "win",
+    "wig",
+    "wag",
+    "went"
+  ],
+  "story": "a wet dog wags and wags. it is fun.",
+  "fit": "loose",
+  "note": ""
+}

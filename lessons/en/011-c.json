@@ -1,0 +1,19 @@
+{
+  "id": "011-c",
+  "letter": "c",
+  "name": "C",
+  "key": "cookie",
+  "picture": "../pictures/letter-c-cookie.svg",
+  "intro": "Look. A cookie, with a bite out of it. Cookie starts with c.",
+  "say": "c, as in cookie",
+  "words": [
+    "cat",
+    "can",
+    "cap",
+    "cot",
+    "camp"
+  ],
+  "story": "a cat sat on a cot. dad can not nap.",
+  "fit": "strong",
+  "note": ""
+}

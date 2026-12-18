@@ -1,0 +1,18 @@
+{
+  "id": "004-p",
+  "letter": "p",
+  "name": "P",
+  "key": "pan",
+  "picture": "../pictures/letter-p-pan.svg",
+  "intro": "Look. A pan, with an egg in it. Pan starts with p.",
+  "say": "p, as in pan",
+  "words": [
+    "pat",
+    "tap",
+    "sap",
+    "spat"
+  ],
+  "story": "",
+  "fit": "strong",
+  "note": ""
+}

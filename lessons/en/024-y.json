@@ -1,0 +1,19 @@
+{
+  "id": "024-y",
+  "letter": "y",
+  "name": "Y",
+  "key": "yarn",
+  "picture": "../pictures/letter-y-yarn.svg",
+  "intro": "Look. A ball of yarn, on two knitting needles. Yarn starts with y.",
+  "say": "y, as in yes",
+  "words": [
+    "yes",
+    "yet",
+    "yam",
+    "yell",
+    "yum"
+  ],
+  "story": "yes! a big yam. yum, yum!",
+  "fit": "loose",
+  "note": ""
+}

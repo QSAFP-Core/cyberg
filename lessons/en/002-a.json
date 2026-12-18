@@ -1,0 +1,15 @@
+{
+  "id": "002-a",
+  "letter": "a",
+  "name": "A",
+  "key": "apple",
+  "picture": "../pictures/letter-a-apple.svg",
+  "intro": "Look. An apple. Apple starts with a.",
+  "say": "a, as in apple",
+  "words": [
+    "as"
+  ],
+  "story": "",
+  "fit": "strong",
+  "note": ""
+}

@@ -1,0 +1,20 @@
+{
+  "id": "019-l",
+  "letter": "l",
+  "name": "L",
+  "key": "lamp",
+  "picture": "../pictures/letter-l-lamp.svg",
+  "intro": "Look. A lamp post, lit up at night. Lamp starts with l.",
+  "say": "lll",
+  "words": [
+    "leg",
+    "lip",
+    "log",
+    "let",
+    "lamp",
+    "bell"
+  ],
+  "story": "a dog sat on a log. it has a big bell. ding, dong.",
+  "fit": "strong",
+  "note": ""
+}

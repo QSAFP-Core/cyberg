@@ -1,0 +1,19 @@
+{
+  "id": "020-j",
+  "letter": "j",
+  "name": "J",
+  "key": "jacket",
+  "picture": "../pictures/letter-j-jacket.svg",
+  "intro": "Look. A hook, with a jacket hanging on it. Jacket starts with j.",
+  "say": "j, as in jam",
+  "words": [
+    "jam",
+    "jog",
+    "job",
+    "jet",
+    "jug"
+  ],
+  "story": "mom has a job. dad has jam on a bun. jog, jog, jog.",
+  "fit": "loose",
+  "note": ""
+}

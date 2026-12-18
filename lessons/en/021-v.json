@@ -1,0 +1,18 @@
+{
+  "id": "021-v",
+  "letter": "v",
+  "name": "V",
+  "key": "vase",
+  "picture": "../pictures/letter-v-vase.svg",
+  "intro": "Look. A vase, with flowers. Vase starts with v.",
+  "say": "vvv",
+  "words": [
+    "van",
+    "vet",
+    "vest",
+    "vat"
+  ],
+  "story": "a vet has a red van. a vest is in a van.",
+  "fit": "strong",
+  "note": ""
+}

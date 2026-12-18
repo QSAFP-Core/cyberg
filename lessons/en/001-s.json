@@ -1,0 +1,13 @@
+{
+  "id": "001-s",
+  "letter": "s",
+  "name": "S",
+  "key": "snake",
+  "picture": "../pictures/letter-s-snake.svg",
+  "intro": "Look. A snake. The snake says sss, sss.",
+  "say": "sss",
+  "words": [],
+  "story": "",
+  "fit": "strong",
+  "note": ""
+}

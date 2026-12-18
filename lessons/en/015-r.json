@@ -1,0 +1,20 @@
+{
+  "id": "015-r",
+  "letter": "r",
+  "name": "R",
+  "key": "rose",
+  "picture": "../pictures/letter-r-rose.svg",
+  "intro": "Look. A rose. Rose starts with r.",
+  "say": "rrr",
+  "words": [
+    "run",
+    "red",
+    "rat",
+    "rug",
+    "rip",
+    "rock"
+  ],
+  "story": "a red rat ran. it ran up a rug. stop, rat!",
+  "fit": "strong",
+  "note": ""
+}

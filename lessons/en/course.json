@@ -1,0 +1,191 @@
+{
+  "lang": "en",
+  "title": "Stage 1: Letters",
+  "phrases": {
+    "greet": "Hello. We are going to learn to read, together, one step at a time. Tap the big button to start today's lesson.",
+    "welcome": "Welcome back. Today: the letter {name}, like {key}.",
+    "warm": "First, a quick warm up.",
+    "reviewFind": "Find the letter that says {say}.",
+    "reveal": "This shape is the letter {name}. It says {say}.",
+    "find": "Now find the letter {name}. The one that looks like the {key}.",
+    "good": "Well done!",
+    "almost": "Almost. Look for the {key}.",
+    "wordsIntro": "Now let's read words. Tap: sound it out.",
+    "yourTurn": "Now you. Read it out loud.",
+    "storyIntro": "Now a little story. Tap: read together.",
+    "storyEnd": "You read a story!",
+    "done": "Lesson done. You know {n} letters now.",
+    "locked": "This letter comes later. Do you want to try it now?",
+    "practiceIntro": "Let's practice the letters you know.",
+    "practiceDone": "Great practice!",
+    "allDone": "You learned every letter! Stage one is complete.",
+    "test": "Hello. This is the voice that will read with you."
+  },
+  "sounds": {
+    "qu": "kw",
+    "ck": "kuh",
+    "ng": "ng",
+    "ll": "lll",
+    "ss": "sss",
+    "zz": "zzz",
+    "ff": "fff",
+    "gg": "guh",
+    "s": "sss",
+    "a": "ah",
+    "t": "tuh",
+    "p": "puh",
+    "i": "ih",
+    "n": "nnn",
+    "m": "mmm",
+    "d": "duh",
+    "g": "guh",
+    "o": "aw",
+    "c": "kuh",
+    "k": "kuh",
+    "e": "eh",
+    "u": "uh",
+    "r": "rrr",
+    "h": "huh",
+    "b": "buh",
+    "f": "fff",
+    "l": "lll",
+    "j": "juh",
+    "v": "vvv",
+    "w": "wuh",
+    "x": "ks",
+    "y": "yuh",
+    "z": "zzz"
+  },
+  "lessons": [
+    {
+      "id": "001-s",
+      "file": "001-s.json",
+      "letter": "s"
+    },
+    {
+      "id": "002-a",
+      "file": "002-a.json",
+      "letter": "a"
+    },
+    {
+      "id": "003-t",
+      "file": "003-t.json",
+      "letter": "t"
+    },
+    {
+      "id": "004-p",
+      "file": "004-p.json",
+      "letter": "p"
+    },
+    {
+      "id": "005-i",
+      "file": "005-i.json",
+      "letter": "i"
+    },
+    {
+      "id": "006-n",
+      "file": "006-n.json",
+      "letter": "n"
+    },
+    {
+      "id": "007-m",
+      "file": "007-m.json",
+      "letter": "m"
+    },
+    {
+      "id": "008-d",
+      "file": "008-d.json",
+      "letter": "d"
+    },
+    {
+      "id": "009-g",
+      "file": "009-g.json",
+      "letter": "g"
+    },
+    {
+      "id": "010-o",
+      "file": "010-o.json",
+      "letter": "o"
+    },
+    {
+      "id": "011-c",
+      "file": "011-c.json",
+      "letter": "c"
+    },
+    {
+      "id": "012-k",
+      "file": "012-k.json",
+      "letter": "k"
+    },
+    {
+      "id": "013-e",
+      "file": "013-e.json",
+      "letter": "e"
+    },
+    {
+      "id": "014-u",
+      "file": "014-u.json",
+      "letter": "u"
+    },
+    {
+      "id": "015-r",
+      "file": "015-r.json",
+      "letter": "r"
+    },
+    {
+      "id": "016-h",
+      "file": "016-h.json",
+      "letter": "h"
+    },
+    {
+      "id": "017-b",
+      "file": "017-b.json",
+      "letter": "b"
+    },
+    {
+      "id": "018-f",
+      "file": "018-f.json",
+      "letter": "f"
+    },
+    {
+      "id": "019-l",
+      "file": "019-l.json",
+      "letter": "l"
+    },
+    {
+      "id": "020-j",
+      "file": "020-j.json",
+      "letter": "j"
+    },
+    {
+      "id": "021-v",
+      "file": "021-v.json",
+      "letter": "v"
+    },
+    {
+      "id": "022-w",
+      "file": "022-w.json",
+      "letter": "w"
+    },
+    {
+      "id": "023-x",
+      "file": "023-x.json",
+      "letter": "x"
+    },
+    {
+      "id": "024-y",
+      "file": "024-y.json",
+      "letter": "y"
+    },
+    {
+      "id": "025-z",
+      "file": "025-z.json",
+      "letter": "z"
+    },
+    {
+      "id": "026-q",
+      "file": "026-q.json",
+      "letter": "q"
+    }
+  ]
+}

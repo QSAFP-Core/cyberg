@@ -1,0 +1,19 @@
+{
+  "id": "008-d",
+  "letter": "d",
+  "name": "D",
+  "key": "drum",
+  "picture": "../pictures/letter-d-drum.svg",
+  "intro": "Look. A drum, and a drum stick. Drum starts with d.",
+  "say": "d, as in drum",
+  "words": [
+    "dad",
+    "did",
+    "sad",
+    "and",
+    "dip"
+  ],
+  "story": "dad sat. dad and sam sat. sam is sad.",
+  "fit": "strong",
+  "note": ""
+}

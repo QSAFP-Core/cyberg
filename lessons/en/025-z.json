@@ -1,0 +1,19 @@
+{
+  "id": "025-z",
+  "letter": "z",
+  "name": "Z",
+  "key": "zap",
+  "picture": "../pictures/letter-z-zap.svg",
+  "intro": "Look. A zap of lightning. Zap starts with z.",
+  "say": "zzz",
+  "words": [
+    "zip",
+    "zap",
+    "zigzag",
+    "buzz",
+    "fizz"
+  ],
+  "story": "a bug can buzz. zip, zap, zigzag!",
+  "fit": "strong",
+  "note": ""
+}

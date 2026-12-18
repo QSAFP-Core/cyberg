@@ -1,0 +1,19 @@
+{
+  "id": "009-g",
+  "letter": "g",
+  "name": "G",
+  "key": "golf",
+  "picture": "../pictures/letter-g-golf.svg",
+  "intro": "Look. A golf ball, and a golf club. Golf starts with g.",
+  "say": "g, as in golf",
+  "words": [
+    "dig",
+    "pig",
+    "tag",
+    "gap",
+    "sag"
+  ],
+  "story": "a pig did dig. dig, dig, dig. a pig and dad sat.",
+  "fit": "loose",
+  "note": ""
+}
