@@ -19,6 +19,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hype
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 button:focus-visible,a:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .rd{font-family:Andika,"Atkinson Hyperlegible",system-ui,sans-serif}
+[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -87,6 +88,16 @@ h2.sec{font-size:18px;margin:26px 0 12px}
 .story button.lit{background:var(--sun);color:#1d2433}
 .star{color:var(--ok);font-weight:700;font-size:20px;min-height:1.5em;margin:0}
 .note{font-size:14px;color:var(--soft);text-align:center;margin:0}
+.mic{width:96px;height:96px;border-radius:50%;background:var(--blue);color:light-dark(#fff,#12151c);display:grid;place-items:center;position:relative;flex:none}
+.mic svg{width:44px;height:44px}
+.mic.on{background:#d6453a;color:#fff}
+.mic.on::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:4px solid #d6453a;animation:pulse 1.2s infinite}
+@keyframes pulse{0%{transform:scale(.92);opacity:1}100%{transform:scale(1.25);opacity:0}}
+.chip.good,.story button.good{background:light-dark(#e6f4ea,#1d3a28);border-color:var(--ok);color:var(--ok)}
+.story button.miss{background:#f2b13433}
+.story button.cur{text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:5px;text-underline-offset:10px}
+.heard{font-size:15px;color:var(--soft);min-height:1.5em;margin:0;text-align:center}
+.ask{font-size:19px;text-align:center;max-width:34ch;margin:0}
 .dots{display:flex;gap:6px;justify-content:center}
 .dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
 .dots i.on{background:var(--ok)}
@@ -112,9 +123,11 @@ h2.sec{font-size:18px;margin:26px 0 12px}
   <p>A voice-first reading course for adults and young people, built in the Laubach and Freire tradition. Each lowercase letter hides inside a picture the learner already knows. Every lesson starts with a quick warm-up on earlier letters, teaches one new letter, then reads words and a short story that use only letters already learned.</p>
   <ul>
     <li><b>Stage 1:</b> all 26 letters, one per lesson. The next lesson opens automatically; any letter can be replayed, and learners can skip ahead.</li>
-    <li><b>Privacy:</b> no accounts, nothing sent to a server. Progress stays on this phone. The voice may be an online voice on some phones; the voice panel marks those.</li>
+    <li><b>Listening (optional):</b> the tutor can listen to the learner read words and stories and help with tricky words. When listening is on, the phone's own speech service (Google or Apple) hears the reading to check it. It's off unless the learner says yes, and can be switched off in the voice panel.</li>
+    <li><b>Privacy:</b> no accounts, nothing sent to our servers. Progress stays on this phone. The voice may be an online voice on some phones; the voice panel marks those.</li>
     <li><b>Updatable:</b> lessons, drawings, voice clips and drum grooves are separate files in the lessons folder.</li>
   </ul>
+  <p><a href="privacy.html" style="color:var(--blue);font-weight:700">Read the full privacy notice</a></p>
   <div class="row" style="justify-content:flex-start"><button class="go alt" id="bErase">Erase my progress</button><button class="go" id="bInfoClose">Close</button></div>
 </div></section>
 <section class="dlg" id="dlgSet" role="dialog" aria-modal="true"><div class="box" id="setBox"></div></section>
@@ -172,6 +185,35 @@ const Beat={ctx:null,out:null,noise:null,timer:null,audio:null,vol:.35,
  stop(){if(this.timer){clearInterval(this.timer);this.timer=null}if(this.audio){try{this.audio.pause()}catch(e){}this.audio=null}},
  duck(on){const v=on?this.vol*.2:this.vol;if(this.out&&this.ctx)this.out.gain.setTargetAtTime(v,this.ctx.currentTime,.08);if(this.audio)this.audio.volume=Math.min(1,v)}};
 
+/* short right/wrong tone, drawn by the phone (plays even when beats are off) */
+function chime(ok){try{Beat.init();if(!Beat.ctx)return;Beat.ctx.resume();const c=Beat.ctx,o=c.createOscillator(),g=c.createGain(),t=c.currentTime;o.frequency.setValueAtTime(ok?660:240,t);if(ok)o.frequency.setValueAtTime(880,t+.09);g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.32);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.34)}catch(e){}}
+/* ---------- listening: the phone's speech service checks words and story lines ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const canListen=()=>!!SR,listening=()=>canListen()&&P._listen===true;
+const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+const NUM={'0':'zero','1':'one','2':'two','3':'three','4':'four','5':'five','6':'six','7':'seven','8':'eight','9':'nine','10':'ten'};
+const toks=x=>String(x).toLowerCase().replace(/[^a-z0-9' ]/g,' ').split(/\s+/).filter(Boolean).map(t=>NUM[t]||t.replace(/'/g,''));
+function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+/* words a recognizer often writes differently even when read correctly */
+const SAME={as:['ass','az','has'],an:['and','ann','anne'],am:['um','im','em','m'],at:['add','ad'],in:['inn'],is:['his','iz'],on:['own'],it:['its'],sam:['psalm'],mom:['mum','mam'],ding:['dinging'],yum:['yummy'],zigzag:['zig']};
+const near=(t,w)=>t===w||(SAME[w]||[]).includes(t)||(w.length>=4&&t[0]===w[0]&&lev(t,w)<=1)||(t===w+'s');
+const heardWord=(w,alts)=>alts.some(a=>toks(a).some(t=>near(t,w)));
+function lineScore(words,alts){let best={score:0,hit:new Set()};for(const a of alts){const ts=toks(a),hit=new Set();
+ words.forEach((w,i)=>{if(ts.some(t=>near(t,w)))hit.add(i)});const sc=words.length?hit.size/words.length:0;if(sc>best.score)best={score:sc,hit}}return best}
+function listenOnce(){return new Promise(res=>{let r;try{r=new SR()}catch(e){return res({err:'unsupported'})}
+ r.lang='en-US';r.interimResults=false;r.maxAlternatives=5;r.continuous=false;let done=false;
+ const fin=x=>{if(done)return;done=true;try{r.abort()}catch(e){}res(x)};
+ r.onresult=e=>{const alts=[];for(const one of e.results)for(let i=0;i<one.length;i++)alts.push(one[i].transcript);fin({alts})};
+ r.onerror=e=>fin({err:e.error,alts:[]});r.onend=()=>fin({alts:[]});
+ stopVoice();try{r.start()}catch(e){fin({err:'start',alts:[]})}setTimeout(()=>fin({alts:[]}),9000)})}
+function askListen(){return new Promise(res=>{if(!canListen()||P._listen!==undefined)return res();
+ V.innerHTML=`<div class="card"><div class="mic" aria-hidden="true">${MIC}</div><p class="ask">${esc(T('listenAsk'))}</p><div class="row"><button class="go" id="ly">Yes, listen to me</button><button class="go alt" id="ln">No thanks</button></div><p class="note">Your voice goes to your phone's speech service (Google or Apple) to be checked. Nothing else leaves your phone. You can change this in the voice panel.</p></div>`;
+ $('ly').onclick=async()=>{P._listen=true;save();await say(T('listenYes'),1);res()};$('ln').onclick=()=>{P._listen=false;save();res()};say(T('listenAsk'))})}
+async function micListen(btn,hd){btn.classList.add('on');hd.textContent='Listening…';const r=await listenOnce();btn.classList.remove('on');
+ if(r.err==='not-allowed'||r.err==='service-not-allowed'||r.err==='unsupported'){P._listen=false;save();hd.textContent='';say(T('listenBlocked'),1);return {blocked:true,alts:[]}}
+ const alts=r.alts||[];hd.textContent=alts[0]?'I heard: “'+alts[0].trim()+'”':'';if(!alts.length)say(T('listenNoHear'),1);return {alts}}
+
 /* ---------- screens ---------- */
 function picTag(L,cls){return `<img src="${esc(CDIR+L.picture)}" alt="${esc(L.key)}" class="${cls||''}">`}
 
@@ -228,20 +270,38 @@ async function lesson(i){const me=++run;Beat.stop();stopVoice();const L=LS[i],ok
  const others=pool.filter(x=>x!==L.letter).concat(['o','e','u','b','r','h','f','l']).filter((x,j,a)=>a.indexOf(x)===j&&x!==L.letter);
  await find($('fb'),L.letter,[L.letter,...others],T('find',vars(L)),T('almost',vars(L)));if(!ok())return;
  /* 3. words */
+ if(L.words.length){await askListen();if(!ok())return}
  for(let j=0;j<L.words.length;j++){const w=L.words[j],cs=chipsOf(w);
-  V.innerHTML=`<div class="card"><p class="step">Word ${j+1} of ${L.words.length}</p><div class="chips" id="ch">${cs.map(c=>`<button class="chip rd">${esc(c)}</button>`).join('')}</div><p class="word rd" id="wd">&nbsp;</p><div class="row"><button class="go" id="so">▶ Sound it out</button><button class="go alt" id="rd" hidden>I read it ✓</button></div></div>`;
+  V.innerHTML=`<div class="card"><p class="step">Word ${j+1} of ${L.words.length}</p><div class="chips" id="ch">${cs.map(c=>`<button class="chip rd">${esc(c)}</button>`).join('')}</div><p class="word rd" id="wd">&nbsp;</p><div class="row"><button class="go" id="so">▶ Sound it out</button><button class="mic" id="mic" hidden aria-label="Read it out loud">${MIC}</button><button class="go alt" id="rd" hidden>I read it ✓</button></div><p class="heard" id="hd"></p></div>`;
   const chips=[...V.querySelectorAll('.chip')];
   chips.forEach((b,k)=>b.onclick=()=>say(C.sounds[cs[k]]||cs[k],1));
   const sound=async()=>{const my=run;for(let k=0;k<cs.length;k++){if(my!==run)return;chips.forEach(x=>x.classList.remove('lit'));chips[k].classList.add('lit');await say(C.sounds[cs[k]]||cs[k],1);await wait(150)}
-   chips.forEach(x=>x.classList.add('lit'));if(my!==run)return;$('wd').textContent=w;await say(w,1);chips.forEach(x=>x.classList.remove('lit'));$('rd').hidden=false;$('so').textContent='▶ Again';say(T('yourTurn'),1)};
+   chips.forEach(x=>x.classList.add('lit'));if(my!==run)return;$('wd').textContent=w;await say(w,1);chips.forEach(x=>x.classList.remove('lit'));$('rd').hidden=false;$('so').textContent='▶ Again';if(listening()){$('mic').hidden=false;say(T('listenTap'),1)}else{$('mic').hidden=true;say(T('yourTurn'),1)}};
   if(j===0)await say(T('wordsIntro'));if(!ok())return;
-  await new Promise(res=>{$('so').onclick=sound;$('rd').onclick=res;sound()});if(!ok())return}
+  let tries=0;
+  await new Promise(res=>{$('so').onclick=sound;$('rd').onclick=res;
+   $('mic').onclick=async()=>{if($('mic').classList.contains('on'))return;const r=await micListen($('mic'),$('hd'));if(!ok())return;
+    if(r.blocked){$('mic').hidden=true;return}if(!r.alts.length)return;
+    if(heardWord(w,r.alts)){chips.forEach(x=>x.classList.add('good'));chime(true);await say(T('good'),1);res();return}
+    tries++;P.wmiss=P.wmiss||{};P.wmiss[w]=(P.wmiss[w]||0)+1;save();
+    if(tries<2){chime(false);say(T('listenAlmost',{word:w}),1)}
+    else{chips.forEach(x=>x.classList.add('lit'));$('wd').textContent=w;await say(T('listenTogether',{word:w}),1);chips.forEach(x=>x.classList.remove('lit'));res()}};
+   sound()});if(!ok())return}
  /* 4. story */
- if(L.story){const ws=L.story.split(' ');
-  V.innerHTML=`<div class="card"><p class="step">Story</p><p class="story rd">${ws.map(w=>`<button>${esc(w)}</button>`).join(' ')}</p><div class="row"><button class="go" id="all">▶ Read together</button><button class="go alt" id="sd" hidden>Done ✓</button></div><p class="note">Tap any word to hear it.</p></div>`;
-  const bs=[...V.querySelectorAll('.story button')],clean=w=>w.replace(/[.,!?]/g,'');
+ if(L.story){const ws=L.story.split(' '),line=[];let li=0;ws.forEach(w=>{line.push(li);if(/[.!?]$/.test(w))li++});const nLines=Math.max(...line)+1;
+  const lis=listening();
+  V.innerHTML=`<div class="card"><p class="step">Story</p><p class="story rd">${ws.map(w=>`<button>${esc(w)}</button>`).join(' ')}</p><div class="row">${lis?`<button class="mic" id="smic" aria-label="Read the line out loud">${MIC}</button>`:''}<button class="go ${lis?'alt':''}" id="all">▶ Read together</button><button class="go alt" id="sd" hidden>Done ✓</button></div><p class="heard" id="hd"></p><p class="note">Tap any word to hear it.</p></div>`;
+  const bs=[...V.querySelectorAll('.story button')],clean=w=>w.replace(/[.,!?]/g,'').toLowerCase();
   bs.forEach(b=>b.onclick=()=>say(clean(b.textContent),1));
-  await say(T('storyIntro'));if(!ok())return;
+  let cur=0,ltries=0;const showLine=()=>bs.forEach((b,i)=>b.classList.toggle('cur',line[i]===cur));
+  if(lis){showLine();await say(T('storyListen'));}else await say(T('storyIntro'));if(!ok())return;
+  if(lis)$('smic').onclick=async()=>{if($('smic').classList.contains('on')||cur>=nLines)return;const idx=bs.map((b,i)=>i).filter(i=>line[i]===cur),words=idx.map(i=>clean(bs[i].textContent));
+   const r=await micListen($('smic'),$('hd'));if(!ok())return;if(r.blocked){$('smic').hidden=true;return}if(!r.alts.length)return;
+   const sc=lineScore(words,r.alts);idx.forEach((i,k)=>{bs[i].classList.toggle('good',sc.hit.has(k));bs[i].classList.toggle('miss',!sc.hit.has(k))});
+   let next=false;if(sc.score>=.7){chime(true);await say(T('lineGood'),1);next=true}
+   else if(++ltries<2){chime(false);await say(T('lineAgain'),1)}
+   else{await say(T('lineTogether'),1);for(const i of idx){if(!ok())return;bs[i].classList.add('lit');await say(clean(bs[i].textContent),1);bs[i].classList.remove('lit');bs[i].classList.remove('miss')}next=true}
+   if(next&&ok()){cur++;ltries=0;showLine();if(cur>=nLines){$('smic').hidden=true;$('sd').hidden=false;bs.forEach(b=>b.classList.remove('cur'));await say(T('storyEnd'),1)}}};
   let st=0;await new Promise(res=>{$('all').onclick=async()=>{const my=++st;for(const b of bs){if(my!==st||!ok())return;bs.forEach(x=>x.classList.remove('lit'));b.classList.add('lit');await say(clean(b.textContent),1);await wait(200)}
    bs.forEach(x=>x.classList.remove('lit'));if(my!==st||!ok())return;$('sd').hidden=false;await say(T('storyEnd'),1)};$('sd').onclick=res});
   if(!ok())return}
@@ -266,12 +326,14 @@ function setPanel(){const opts=[['','Automatic (best match)','']].concat(voices.
  const seg=(key,list,cur)=>`<div class="seg">${list.map(o=>`<button data-${key}="${o[0]}" class="${String(cur)===String(o[0])?'on':''}">${esc(o[1])}</button>`).join('')}</div>`;
  $('setBox').innerHTML=`<h2>Voice and beats</h2>
  <p class="lbl2">Beats</p>${seg('b',[['1','On'],['0','Off']],P._beats===false?'0':'1')}
+ <p class="lbl2">Listening</p>${canListen()?seg('l',[['1','On'],['0','Off']],P._listen?'1':'0')+'<p class="note" style="text-align:left;margin:-8px 0 16px">When on, your phone\'s speech service hears your reading to check it.</p>':'<p class="note" style="text-align:left;margin:0 0 16px">This browser cannot listen. Try Chrome on Android or Safari on iPhone.</p>'}
  <p class="lbl2">Speed</p>${seg('r',[[.7,'Slow'],[.85,'Normal'],[1,'Quicker']],P._rate||.85)}
  <p class="lbl2">Recorded human voice</p>${seg('c',[['1','Use when available'],['0','Never']],P._clips===false?'0':'1')}
  <p class="lbl2">Device voice</p><div class="vl">${opts.map(o=>`<button class="vo ${(P._voice||'')===o[0]?'on':''}" data-v="${esc(o[0])}">${esc(o[1])}<small>${esc(o[2])}</small></button>`).join('')}</div>
  <div class="row" style="justify-content:flex-start"><button class="go alt" id="vTest">▶ Test</button><button class="go" id="vClose">Close</button></div>`;
  const box=$('setBox');
  box.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{P._beats=b.dataset.b==='1';save();setPanel();if(P._beats)Beat.play('menu');else Beat.stop()});
+ box.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{P._listen=b.dataset.l==='1';save();setPanel()});
  box.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{P._rate=+b.dataset.r;save();setPanel();say(T('test'),1)});
  box.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{P._clips=b.dataset.c==='1';save();setPanel()});
  box.querySelectorAll('.vo').forEach(b=>b.onclick=()=>{P._voice=b.dataset.v;save();loadVoices();setPanel();say(T('test'),1)});
@@ -281,7 +343,7 @@ $('bHome').onclick=()=>{if(C)home()};
 $('bSay').onclick=()=>{if(last)say(last,1)};
 $('bSet').onclick=()=>{if(!C)return;loadVoices();setPanel();openD('dlgSet')};
 $('bInfo').onclick=()=>openD('dlgInfo');$('bInfoClose').onclick=()=>closeD('dlgInfo');
-$('bErase').onclick=()=>{const keep={_voice:P._voice,_rate:P._rate,_clips:P._clips,_beats:P._beats};P=Object.assign(keep,{done:{},miss:{}});save();closeD('dlgInfo');start()};
+$('bErase').onclick=()=>{const keep={_voice:P._voice,_rate:P._rate,_clips:P._clips,_beats:P._beats,_listen:P._listen};P=Object.assign(keep,{done:{},miss:{}});save();closeD('dlgInfo');start()};
 
 V.innerHTML='<p class="note" style="margin-top:30vh">Loading…</p>';
 (async()=>{try{C=await(await fetch(CDIR+'course.json')).json();LS=await Promise.all(C.lessons.map(m=>fetch(CDIR+m.file).then(r=>r.json())))}
